@@ -25,7 +25,7 @@ I am an Electronics & Communication Engineering undergraduate focused on **digit
 | :--- | :--- | :--- |
 | **[Mini SIMT GPU Core](https://github.com/Prince8534/simt)** | 8-lane SIMT execution core with hardware **IPDOM** branch divergence stack, nested reconvergence, architectural fault detection (`ebreak`, stack overflow), custom Python assembler/IPDOM analyzer, and a 13-stage **GitHub Actions** regression suite with SIMD efficiency reporting. | `Verilog-2005` `Python` `iverilog` `GitHub Actions` |
 | **[32-Bit RISC-V SoC](https://github.com/Prince8534/riscv_soc)** | Bare-metal 32-bit RISC-V System-on-Chip featuring memory-mapped peripherals, a hardware timer, an interrupt-driven CLI shell, and bare-metal firmware implementing a **cooperative mini-RTOS scheduler with context switching**. | `Verilog` `RISC-V` `Bare-Metal C` `Assembly` |
-| **[8-Bit Custom CPU](https://github.com/Prince8534/8-bit-cpu)** *(update link if repo name differs)* | Single-cycle 8-bit processor with a 16-bit fixed-width custom ISA (16 opcodes), `256 x 8` data memory, `R0`–`R7` register file, `{N, C, Z}` status flags, a two-pass Python assembler with label resolution, and an automated unit/integration test suite. | `Verilog` `Python` `iverilog` |
+| **[8-Bit Custom CPU](https://github.com/Prince8534/8bit-cpu)**  | Single-cycle 8-bit processor with a 16-bit fixed-width custom ISA (16 opcodes), `256 x 8` data memory, `R0`–`R7` register file, `{N, C, Z}` status flags, a two-pass Python assembler with label resolution, and an automated unit/integration test suite. | `Verilog` `Python` `iverilog` |
 
 ---
 
