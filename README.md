@@ -1,7 +1,7 @@
 <div align="center">
 
 # Prince Kumar
-**RTL Design • Computer Architecture • Hardware Verification**
+**RTL Design • Computer Architecture • Hardware Verification & Embedded Systems**
 
 [![GitHub](https://img.shields.io/badge/GitHub-Prince8534-181717?style=flat-square&logo=github)](https://github.com/Prince8534)
 [![SIMT CI](https://github.com/Prince8534/simt/actions/workflows/regression.yml/badge.svg)](https://github.com/Prince8534/simt/actions/workflows/regression.yml)
@@ -12,65 +12,42 @@
 
 ### About Me
 
-I am an Electronics & Communication Engineering undergraduate focused on **digital hardware design**, **parallel processor architectures**, and **automated RTL verification**. I enjoy building processors from the microarchitectural level up—pairing synthesizable Verilog-2005 designs with custom Python assemblers, static analyzers, and self-checking regression pipelines.
+I am an Electronics & Communication Engineering undergraduate focused on **digital hardware design**, **processor microarchitecture**, and **hardware-software co-design**. My work spans the full stack from RTL design in **Verilog** and cycle-accurate verification (`iverilog`) to custom Python assemblers, bare-metal C firmware, and cooperative RTOS scheduling.
 
-- **Primary Focus:** GPU/SIMT execution models, control-flow divergence handling, and cycle-accurate RTL verification
-- **Workflow Philosophy:** Every hardware module should be backed by deterministic testbenches, automated performance telemetry, and continuous integration
-
----
-
-### Featured Project: [Mini SIMT GPU Execution Core](https://github.com/Prince8534/simt)
-
-An **8-lane Single Instruction, Multiple Threads (SIMT)** execution core written in **Verilog-2005**, complete with a custom Python toolchain and automated regression verification.
-
-| Layer | Implementation Highlights |
-| :--- | :--- |
-| **RTL Microarchitecture** | 8-lane lockstep execution pipeline, active thread masking, hardware **IPDOM (Immediate Post-Dominator)** divergence stack, nested branch reconvergence, and architectural fault detection (`ebreak`, illegal instruction, stack overflow) |
-| **Software Toolchain** | Custom Python ISA assembler (`.hex` & `.lst` generation), static control-flow IPDOM analyzer, and loadable branch/JOIN metadata memory generators (`.mem`) |
-| **Verification & CI** | 13-stage automated regression suite (`iverilog` + `vvp` + `unittest`) covering uniform, divergent, nested-divergent, and vector-add kernels, executed on every push via **GitHub Actions** |
-| **Performance Telemetry** | Automated lane-utilization and SIMD execution efficiency analyzer generating structured CSV and Markdown reports |
+- **Progression:** Single-Cycle 8-Bit CPU $\rightarrow$ 32-Bit RISC-V SoC & Mini-RTOS $\rightarrow$ 8-Lane SIMT GPU Core
+- **Engineering Approach:** Pairing synthesizable RTL modules with custom assemblers/toolchains, self-checking testbenches, and automated regression pipelines
 
 ---
 
-### Technical Stack & Tooling
+### Featured Hardware & Systems Projects
 
-**Hardware Description & Simulation**
+| Project | Architecture & Highlights | Stack |
+| :--- | :--- | :--- |
+| **[Mini SIMT GPU Core](https://github.com/Prince8534/simt)** | 8-lane SIMT execution core with hardware **IPDOM** branch divergence stack, nested reconvergence, architectural fault detection (`ebreak`, stack overflow), custom Python assembler/IPDOM analyzer, and a 13-stage **GitHub Actions** regression suite with SIMD efficiency reporting. | `Verilog-2005` `Python` `iverilog` `GitHub Actions` |
+| **[32-Bit RISC-V SoC](https://github.com/Prince8534/riscv_soc)** | Bare-metal 32-bit RISC-V System-on-Chip featuring memory-mapped peripherals, a hardware timer, an interrupt-driven CLI shell, and bare-metal firmware implementing a **cooperative mini-RTOS scheduler with context switching**. | `Verilog` `RISC-V` `Bare-Metal C` `Assembly` |
+| **[8-Bit Custom CPU](https://github.com/Prince8534/8-bit-cpu)** *(update link if repo name differs)* | Single-cycle 8-bit processor with a 16-bit fixed-width custom ISA (16 opcodes), `256 x 8` data memory, `R0`–`R7` register file, `{N, C, Z}` status flags, a two-pass Python assembler with label resolution, and an automated unit/integration test suite. | `Verilog` `Python` `iverilog` |
+
+---
+
+### Technical Stack
+
+**Hardware Description & Verification**
 ![Verilog](https://img.shields.io/badge/Verilog--2005-00599C?style=flat-square)
+![RISC-V](https://img.shields.io/badge/RISC--V-283272?style=flat-square)
 ![Icarus Verilog](https://img.shields.io/badge/Icarus%20Verilog-2E7D32?style=flat-square)
 ![GTKWave](https://img.shields.io/badge/GTKWave-455A64?style=flat-square)
-![FPGA](https://img.shields.io/badge/FPGA%20Design-B71C1C?style=flat-square)
 
-**Languages, Scripting & Automation**
+**Firmware, Tooling & Automation**
+![C](https://img.shields.io/badge/Bare--Metal%20C-A8B9CC?style=flat-square&logo=c&logoColor=black)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux%20%2F%20MSYS2-FCC624?style=flat-square&logo=linux&logoColor=black)
-
-**Core Engineering Domains**
-- **Digital Logic & RTL:** Finite State Machines, Datapath/Control Partitioning, Parameterized Hardware Stacks, Memory-Mapped Metadata Interfaces
-- **Verification Methodology:** Self-Checking Testbenches, Negative/Fault-Injection Testing, Cycle-Accurate Trace Logging, Automated Regression Suites
-- **Computer Architecture:** SIMT Warp/Lane Execution, Predication & Reconvergence, Custom RISC-style Instruction Encoding
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
 ---
 
-### Current Focus
+### Core Domains
 
-- Expanding RTL linting and cycle-accurate simulation workflows with **Verilator**
-- Preparing the SIMT core architecture for **FPGA synthesis** and resource/timing analysis
-- Deepening fundamentals in **Electromagnetics, Transmission Lines, and High-Speed Digital Interconnects**
-
-<!--
-**Prince8534/Prince8534** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- **Processor & GPU Microarchitecture:** Single-cycle datapaths, RISC-V SoC integration, SIMT lane execution, active thread masking, and IPDOM reconvergence stacks
+- **Firmware & Systems Software:** Interrupt-driven drivers, hardware timers, cooperative multitasking, context switching, and two-pass ISA assemblers
+- **Verification & CI:** Self-checking Verilog testbenches, negative/fault-injection testing, automated regression runners, and Linux/Windows cross-platform workflows
