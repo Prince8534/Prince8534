@@ -1,53 +1,68 @@
-<div align="center">
+# 8-Bit CPU
 
-# Prince Kumar
-**RTL Design • Computer Architecture • Hardware Verification & Embedded Systems**
+A single-cycle 8-bit CPU implemented in Verilog with a 16-bit fixed-width ISA, a two-pass Python assembler, and self-checking Icarus Verilog testbenches.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Prince8534-181717?style=flat-square&logo=github)](https://github.com/Prince8534)
-[![SIMT CI](https://github.com/Prince8534/simt/actions/workflows/regression.yml/badge.svg)](https://github.com/Prince8534/simt/actions/workflows/regression.yml)
+## Architecture
 
-</div>
+- **Data width:** 8-bit ALU, registers, and data memory (`256 x 8` bytes).
+- **Instruction width:** 16-bit fixed-width instructions (`256 x 16` words).
+- **Registers:** 8 general-purpose 8-bit registers `R0`–`R7` (`R0` is hardwired to `0`; writes to `R0` are ignored).
+- **Flags:** 3-bit status register `{Negative, Carry, Zero}`, latched on `CMP`:
+  - `Zero` (`flags[0]`): `1` when `Result == 0`.
+  - `Carry` (`flags[1]`): carry-out on `ADD`; borrow (`A < B` unsigned) on `SUB`/`CMP`.
+  - `Negative` (`flags[2]`): `Result[7]`.
 
----
+## Instruction Formats
 
-### About Me
+| Format | Bits `[15:12]` | Bits `[11:9]` | Bits `[8:6]` | Bits `[5:3]` | Bits `[2:0]` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R-Type** (`ADD`, `SUB`, `AND`, `OR`, `XOR`) | `opcode` | `Rd` | `Rs1` | `Rs2` | `000` |
+| **Unary** (`NOT`, `SHL`, `SHR`) | `opcode` | `Rd` | `Rs1` | `000` | `000` |
+| **Immediate** (`LI`) | `opcode` | `Rd` | `0` | `Immediate[7:0]` (bits `[7:0]`) | |
+| **Load** (`LD`) | `opcode` | `Rd` | `Rs1` (addr) | `000` | `000` |
+| **Store** (`ST`) | `opcode` | `000` | `Rs1` (addr) | `Rs2` (data) | `000` |
+| **Compare** (`CMP`) | `opcode` | `000` | `Rs1` | `Rs2` | `000` |
+| **Branch** (`BEQ`, `BNE`) | `opcode` | `BranchOffset[7:0]` (signed, bits `[11:4]`) | | | `0000` |
+| **Jump** (`JMP`) | `opcode` | `0000` | `Target[7:0]` (bits `[7:0]`) | | |
 
-I am an Electronics & Communication Engineering undergraduate focused on **digital hardware design**, **processor microarchitecture**, and **hardware-software co-design**. My work spans the full stack from RTL design in **Verilog** and cycle-accurate verification (`iverilog`) to custom Python assemblers, bare-metal C firmware, and cooperative RTOS scheduling.
+## Opcode Table
 
-- **Progression:** Single-Cycle 8-Bit CPU $\rightarrow$ 32-Bit RISC-V SoC & Mini-RTOS $\rightarrow$ 8-Lane SIMT GPU Core
-- **Engineering Approach:** Pairing synthesizable RTL modules with custom assemblers/toolchains, self-checking testbenches, and automated regression pipelines
+| Opcode | Mnemonic | Syntax | Description |
+| :--- | :--- | :--- | :--- |
+| `0000` | `ADD` | `ADD Rd, Rs1, Rs2` | `Rd = Rs1 + Rs2` |
+| `0001` | `SUB` | `SUB Rd, Rs1, Rs2` | `Rd = Rs1 - Rs2` |
+| `0010` | `AND` | `AND Rd, Rs1, Rs2` | `Rd = Rs1 & Rs2` |
+| `0011` | `OR` | `OR Rd, Rs1, Rs2` | `Rd = Rs1 \| Rs2` |
+| `0100` | `XOR` | `XOR Rd, Rs1, Rs2` | `Rd = Rs1 ^ Rs2` |
+| `0101` | `NOT` | `NOT Rd, Rs1` | `Rd = ~Rs1` |
+| `0110` | `LI` | `LI Rd, imm` | `Rd = imm` (`0..255`, supports `0x` / `0b`) |
+| `0111` | `LD` | `LD Rd, [Rs1]` | `Rd = DMEM[Rs1]` |
+| `1000` | `ST` | `ST [Rs1], Rs2` | `DMEM[Rs1] = Rs2` |
+| `1001` | `BEQ` | `BEQ label\|offset` | If `Zero == 1`, `PC = PC + offset` |
+| `1010` | `BNE` | `BNE label\|offset` | If `Zero == 0`, `PC = PC + offset` |
+| `1011` | `JMP` | `JMP label\|addr` | `PC = addr` |
+| `1100` | `CMP` | `CMP Rs1, Rs2` | Compute `Rs1 - Rs2` and latch `{N, C, Z}` |
+| `1101` | `SHL` | `SHL Rd, Rs1` | `Rd = Rs1 << 1` |
+| `1110` | `SHR` | `SHR Rd, Rs1` | `Rd = Rs1 >> 1` |
+| `1111` | `NOP` | `NOP` | No operation |
 
----
+## Usage & Testing
 
-### Featured Hardware & Systems Projects
+Run the full automated test suite (assembler checks + all Verilog unit & CPU integration tests):
 
-| Project | Architecture & Highlights | Stack |
-| :--- | :--- | :--- |
-| **[Mini SIMT GPU Core](https://github.com/Prince8534/simt)** | 8-lane SIMT execution core with hardware **IPDOM** branch divergence stack, nested reconvergence, architectural fault detection (`ebreak`, stack overflow), custom Python assembler/IPDOM analyzer, and a 13-stage **GitHub Actions** regression suite with SIMD efficiency reporting. | `Verilog-2005` `Python` `iverilog` `GitHub Actions` |
-| **[32-Bit RISC-V SoC](https://github.com/Prince8534/riscv_soc)** | Bare-metal 32-bit RISC-V System-on-Chip featuring memory-mapped peripherals, a hardware timer, an interrupt-driven CLI shell, and bare-metal firmware implementing a **cooperative mini-RTOS scheduler with context switching**. | `Verilog` `RISC-V` `Bare-Metal C` `Assembly` |
-| **[8-Bit Custom CPU](https://github.com/Prince8534/8bit-cpu)**  | Single-cycle 8-bit processor with a 16-bit fixed-width custom ISA (16 opcodes), `256 x 8` data memory, `R0`–`R7` register file, `{N, C, Z}` status flags, a two-pass Python assembler with label resolution, and an automated unit/integration test suite. | `Verilog` `Python` `iverilog` |
+```sh
+python run_tests.py
+```
 
----
+Assemble a program manually:
 
-### Technical Stack
+```sh
+python assembler.py program.asm
+```
 
-**Hardware Description & Verification**
-![Verilog](https://img.shields.io/badge/Verilog--2005-00599C?style=flat-square)
-![RISC-V](https://img.shields.io/badge/RISC--V-283272?style=flat-square)
-![Icarus Verilog](https://img.shields.io/badge/Icarus%20Verilog-2E7D32?style=flat-square)
-![GTKWave](https://img.shields.io/badge/GTKWave-455A64?style=flat-square)
+Run `cpu_tb` with cycle-by-cycle trace output:
 
-**Firmware, Tooling & Automation**
-![C](https://img.shields.io/badge/Bare--Metal%20C-A8B9CC?style=flat-square&logo=c&logoColor=black)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-
----
-
-### Core Domains
-
-- **Processor & GPU Microarchitecture:** Single-cycle datapaths, RISC-V SoC integration, SIMT lane execution, active thread masking, and IPDOM reconvergence stacks
-- **Firmware & Systems Software:** Interrupt-driven drivers, hardware timers, cooperative multitasking, context switching, and two-pass ISA assemblers
-- **Verification & CI:** Self-checking Verilog testbenches, negative/fault-injection testing, automated regression runners, and Linux/Windows cross-platform workflows
+```sh
+iverilog -Wall -o cpu_sim alu.v register_file.v program_counter.v instruction_decoder.v instruction_memory.v data_memory.v control_unit.v datapath.v cpu.v cpu_tb.v
+vvp cpu_sim +VERBOSE
+```
